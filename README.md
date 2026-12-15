@@ -18,3 +18,4 @@ Le code JavaScript (`app.js`) est structuré en 4 blocs faciles à présenter :
    - `getSlotOccupancy` / `getSlotRemaining` : calcule les places restantes sur 40 (réservations existantes + commandes actives non annulées).
    - `canCancelOrder` : compare l’heure simulée au début du créneau et refuse sous `30` minutes.
 4. **Rendu DOM (`render`)** : met à jour la vue **Client** (Menu, Panier/Créneaux, Confirmation, Mes commandes) et la vue **Cafétéria** (Publication/Stocks, Commandes par créneau et validation du retrait).
+
