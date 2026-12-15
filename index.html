@@ -137,6 +137,237 @@
         </div>
       </section>
     </section>
+
+    <!-- ==================== PAGE DÉTAIL D'UN PLAT ==================== -->
+    <section id="page-detail" hidden aria-label="Détail du plat">
+      <button type="button" id="detail-back-btn" class="back-btn">
+        ← Retour au menu
+      </button>
+      <div id="dish-detail-container" class="surface-card detail-card"></div>
+    </section>
+
+    <!-- ==================== PAGE PANIER & CHOIX DU CRÉNEAU ==================== -->
+    <section id="page-cart" hidden aria-label="Panier et créneau de retrait">
+      <div class="hero-banner">
+        <div class="hero-banner__left">
+          <p class="hero-banner__eyebrow">COMMANDE · IFRI</p>
+          <h1 class="hero-banner__title">Votre panier</h1>
+          <p class="hero-banner__subtitle">
+            Vérifiez vos plats et choisissez votre créneau de retrait avant de confirmer.
+          </p>
+        </div>
+        <div class="hero-banner__right">
+          <span class="hero-banner__kicker">Créneaux de retrait</span>
+          <strong class="hero-banner__highlight">15 minutes</strong>
+          <span class="hero-banner__meta">40 commandes max par créneau</span>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="surface-card">
+          <div class="section-head">
+            <h2 class="section-title">Articles sélectionnés</h2>
+            <div class="tariff-toggle" role="group" aria-label="Tarif appliqué au panier">
+              <button type="button" class="tariff-pill is-active" data-tariff="student" aria-pressed="true">Étudiant</button>
+              <button type="button" class="tariff-pill" data-tariff="staff" aria-pressed="false">Personnel</button>
+            </div>
+          </div>
+          <div id="cart-items-list"></div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-head">
+            <h2 class="section-title">Choisir un créneau</h2>
+            <span class="section-count">Heure actuelle : <strong id="cart-sim-time">11:00</strong></span>
+          </div>
+          <div id="slots-grid" class="slots-grid" role="radiogroup" aria-label="Créneaux de 15 minutes"></div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Tarif appliqué</span>
+              <strong id="summary-tariff-label">Étudiant</strong>
+            </div>
+            <div class="summary-row">
+              <span>Règlement (V1)</span>
+              <strong>Au comptoir lors du retrait</strong>
+            </div>
+            <div class="summary-total">
+              <span>Total à payer</span>
+              <strong id="cart-total-fcfa">0 FCFA</strong>
+            </div>
+            <button type="button" id="confirm-order-btn" class="btn-orange">
+              Confirmer ma commande
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE CONFIRMATION ==================== -->
+    <section id="page-confirmation" hidden aria-label="Confirmation de commande">
+      <div id="confirmation-card" class="surface-card confirmation-card"></div>
+    </section>
+
+    <!-- ==================== PAGE MES COMMANDES ==================== -->
+    <section id="page-orders" hidden aria-label="Mes commandes">
+      <div class="hero-banner">
+        <div class="hero-banner__left">
+          <p class="hero-banner__eyebrow">SUIVI CLIENT · IFRI</p>
+          <h1 class="hero-banner__title">Mes commandes</h1>
+          <p class="hero-banner__subtitle">
+            Retrouvez votre numéro de retrait. Annulation possible au moins 30 min avant le créneau.
+          </p>
+        </div>
+        <div class="hero-banner__right">
+          <span class="hero-banner__kicker">Délai d’annulation</span>
+          <strong class="hero-banner__highlight">30 minutes</strong>
+          <span class="hero-banner__meta">avant le début du créneau</span>
+        </div>
+      </div>
+
+      <div id="orders-list" class="orders-grid"></div>
+    </section>
+
+    <!-- ==================== ESPACE CAFÉTÉRIA ==================== -->
+    <section id="page-cafeteria" hidden aria-label="Espace cafétéria">
+      <div class="hero-banner">
+        <div class="hero-banner__left">
+          <p class="hero-banner__eyebrow">ESPACE CAFÉTÉRIA · CUISINE &amp; CAISSE</p>
+          <h1 class="hero-banner__title">Gestion du service</h1>
+          <p class="hero-banner__subtitle">
+            Publiez le menu du matin, ajustez les portions restantes et validez les retraits par créneau.
+          </p>
+        </div>
+        <div class="hero-banner__right">
+          <span class="hero-banner__kicker">Capacité par créneau</span>
+          <strong class="hero-banner__highlight">40 max</strong>
+          <span class="hero-banner__meta">de 11 h 30 à 14 h</span>
+        </div>
+      </div>
+
+      <div class="filter-pills" style="margin-bottom: 22px;" role="tablist" aria-label="Onglets cafétéria">
+        <button type="button" class="filter-pill is-active" data-cafe-tab="menu-admin" role="tab" aria-selected="true">
+          Publication menu &amp; stocks
+        </button>
+        <button type="button" class="filter-pill" data-cafe-tab="kitchen" role="tab" aria-selected="false">
+          Commandes par créneau
+        </button>
+      </div>
+
+      <!-- Onglet Cafétéria 1 : Publication & Stocks -->
+      <div id="cafe-panel-menu-admin" class="two-col-layout">
+        <form id="publish-dish-form" class="surface-card form-stack" novalidate>
+          <h2 class="section-title">Publier un plat au menu</h2>
+
+          <div class="form-field">
+            <label for="dish-name">Nom du plat *</label>
+            <input type="text" id="dish-name" required placeholder="Ex. Attiéké poisson braisé">
+          </div>
+
+          <div class="form-field">
+            <label for="dish-desc">Description courte</label>
+            <input type="text" id="dish-desc" placeholder="Ex. Semoule de manioc, poisson grillé, alloco">
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="dish-price-student">Prix Étudiant (FCFA) *</label>
+              <input type="number" id="dish-price-student" min="100" step="50" required placeholder="1500">
+            </div>
+            <div class="form-field">
+              <label for="dish-price-staff">Prix Personnel (FCFA) *</label>
+              <input type="number" id="dish-price-staff" min="100" step="50" required placeholder="1900">
+            </div>
+            <div class="form-field">
+              <label for="dish-stock">Quantité initiale *</label>
+              <input type="number" id="dish-stock" min="0" step="1" required value="20">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="dish-image">Photo du plat</label>
+            <select id="dish-image">
+              <option value="assets/dishes/poulet-roti.jpg">Poulet rôti &amp; légumes</option>
+              <option value="assets/dishes/penne-tomate.jpg">Penne à la tomate</option>
+              <option value="assets/dishes/spaghetti-viande.jpg">Spaghetti à la viande</option>
+              <option value="assets/dishes/poisson-frit.jpg">Poisson frit</option>
+              <option value="assets/dishes/riz-teriyaki.jpg">Bol riz teriyaki</option>
+              <option value="assets/dishes/salade-fruits.jpg">Salade de fruits frais</option>
+            </select>
+          </div>
+
+          <fieldset class="allergen-group">
+            <legend>Allergènes présents</legend>
+            <div class="allergen-checks">
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Gluten"> Gluten</label>
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Œufs"> Œufs</label>
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Poisson"> Poisson</label>
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Arachides"> Arachides</label>
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Soja"> Soja</label>
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Sésame"> Sésame</label>
+              <label class="check-pill"><input type="checkbox" name="allergen" value="Lactose"> Lactose</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-orange">Publier au menu du jour</button>
+        </form>
+
+        <div class="surface-card">
+          <h2 class="section-title" style="margin-bottom: 10px;">Stocks du jour</h2>
+          <div id="admin-stock-list"></div>
+        </div>
+      </div>
+
+      <!-- Onglet Cafétéria 2 : Commandes par créneau -->
+      <div id="cafe-panel-kitchen" hidden>
+        <div class="surface-card kitchen-filters">
+          <div class="form-field">
+            <label for="kitchen-slot-select">Créneau de 15 min</label>
+            <select id="kitchen-slot-select"></select>
+          </div>
+          <div class="form-field">
+            <label for="kitchen-status-filter">Statut</label>
+            <select id="kitchen-status-filter">
+              <option value="all">Tous les statuts</option>
+              <option value="Confirmée">À retirer (Confirmées)</option>
+              <option value="Retirée">Retirées</option>
+              <option value="Annulée">Annulées</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="kitchen-search">N° de commande</label>
+            <input type="search" id="kitchen-search" placeholder="Ex. UE-101">
+          </div>
+        </div>
+
+        <div id="kitchen-prep-summary" class="surface-card prep-summary"></div>
+        <div id="kitchen-orders-list" class="orders-grid"></div>
+      </div>
+    </section>
+
+    <!-- Barre utilitaire discrète pour démonstration / tests d'horaire -->
+    <aside class="demo-utility-bar" aria-label="Outils de démonstration">
+      <div class="demo-utility-bar__group">
+        <span class="demo-utility-bar__label">Outils démo (persistance navigateur) :</span>
+        <label for="simulated-time" class="demo-utility-bar__label">Heure simulée</label>
+        <select id="simulated-time" class="pill-select">
+          <option value="11:00">11:00</option>
+          <option value="11:30">11:30</option>
+          <option value="11:45">11:45</option>
+          <option value="11:55">11:55</option>
+          <option value="12:00">12:00</option>
+          <option value="12:10">12:10</option>
+          <option value="12:30">12:30</option>
+          <option value="13:00">13:00</option>
+          <option value="13:30">13:30</option>
+          <option value="13:50">13:50</option>
+          <option value="14:05">14:05</option>
+        </select>
+      </div>
+      <button type="button" id="reset-demo-btn" class="btn-outline-pill">
+        Réinitialiser la démo
+      </button>
+    </aside>
   </main>
 
   <script src="app.js"></script>
