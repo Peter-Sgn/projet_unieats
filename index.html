@@ -3,306 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UniEats — Précommande Cafétéria Universitaire</title>
+  <title>UniEats — Menu du jour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Barre supérieure de démonstration (heure simulée et réinitialisation) -->
-  <div class="demo-bar" role="region" aria-label="Contrôles de démonstration">
-    <div class="container demo-bar__inner">
-      <div class="demo-bar__left">
-        <span class="demo-pill">Prototype</span>
-        <span class="demo-bar__title">Présentation</span>
-        <button type="button" id="reset-demo-btn" class="btn-demo-reset">
-          Réinitialiser la démo
-        </button>
-      </div>
-      <div class="demo-bar__right">
-        <label for="simulated-time" class="demo-bar__label">Heure simulée</label>
-        <select id="simulated-time" class="demo-time-select" aria-label="Heure simulée pour tester les créneaux et l'annulation">
-          <option value="11:00">11:00</option>
-          <option value="11:30">11:30</option>
-          <option value="11:45">11:45</option>
-          <option value="11:55">11:55</option>
-          <option value="12:00">12:00</option>
-          <option value="12:10">12:10</option>
-          <option value="12:30">12:30</option>
-          <option value="13:00">13:00</option>
-          <option value="13:30">13:30</option>
-          <option value="13:50">13:50</option>
-          <option value="14:05">14:05</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <!-- En-tête de la marque UniEats et bascule d'espace -->
+  <!-- En-tête principal fidèle aux maquettes -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <div class="brand">
-        <div class="brand__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
-            <path d="M7 2v20"/>
-            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
-          </svg>
-        </div>
-        <div class="brand__text">
-          <span class="brand__name">
-            <span class="brand__uni">Uni</span><span class="brand__eats">Eats</span>
-          </span>
-          <span class="brand__subtitle">Prototype cliquable · données fictives</span>
-        </div>
-      </div>
+      <a href="#menu" class="brand" aria-label="UniEats accueil">
+        <span class="brand__mark" aria-hidden="true">U</span>
+        <span class="brand__name">
+          <span class="brand__uni">Uni</span><span class="brand__eats">Eats</span>
+        </span>
+      </a>
 
-      <nav class="space-switcher" aria-label="Choix de l'espace utilisateur">
-        <button type="button" class="space-btn is-active" data-space="client" aria-pressed="true">
-          Client (Étudiant / Perso)
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-link is-active" data-nav="menu" aria-current="page">
+          Menu
         </button>
-        <button type="button" class="space-btn" data-space="cafeteria" aria-pressed="false">
-          Cafétéria (Cuisine)
+        <button type="button" class="nav-link" data-nav="orders">
+          Mes commandes
+        </button>
+        <button type="button" class="nav-link" data-nav="cart">
+          Panier <span id="cart-badge" class="nav-cart-badge">0</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="cafeteria">
+          Cafétéria
         </button>
       </nav>
     </div>
   </header>
 
   <main class="container main-content">
-    <!-- Zone de messages d'erreur et de confirmation accessible -->
-    <div id="feedback-banner" class="feedback-banner" hidden aria-live="assertive" role="alert"></div>
+    <div id="feedback-banner" class="feedback-banner" hidden role="alert" aria-live="polite"></div>
 
-    <!-- ==================== ESPACE CLIENT ==================== -->
-    <section id="client-space" aria-label="Espace client">
-      <!-- Accroche Hero inspirée du design Canva -->
-      <div class="hero">
-        <p class="hero__eyebrow">CAFÉTÉRIA UNIVERSITAIRE</p>
-        <h1 class="hero__title">
-          <span class="hero__line-green">Commandez à l’avance,</span>
-          <span class="hero__line-orange">récupérez sans attendre.</span>
-        </h1>
+    <!-- ==================== PAGE MENU (ÉTAPE 1 DE VALIDATION) ==================== -->
+    <section id="page-menu" aria-label="Menu du jour">
+      <!-- Bannière Hero vert foncé -->
+      <div class="hero-banner">
+        <div class="hero-banner__left">
+          <p class="hero-banner__eyebrow">CAFÉTÉRIA · IFRI</p>
+          <h1 class="hero-banner__title">Menu du jour</h1>
+          <p class="hero-banner__subtitle">
+            Consultez les plats, les prix et les disponibilités avant de commander. Retrait de 11 h 30 à 14 h.
+          </p>
+        </div>
+        <div class="hero-banner__right">
+          <span class="hero-banner__kicker">Créneaux de retrait</span>
+          <strong class="hero-banner__highlight">15 minutes</strong>
+          <span class="hero-banner__meta">40 commandes max par créneau</span>
+        </div>
       </div>
 
-      <!-- Sélecteur de profil tarifaire et barre d'onglets client -->
-      <div class="client-controls">
-        <div class="tariff-switch" role="group" aria-label="Statut tarifaire">
-          <span class="tariff-switch__label">Tarif :</span>
-          <button type="button" class="tariff-btn is-active" data-tariff="student" aria-pressed="true">
-            Étudiant
-          </button>
-          <button type="button" class="tariff-btn" data-tariff="staff" aria-pressed="false">
-            Personnel
-          </button>
+      <!-- Barre de recherche + Pilules de filtre + Tarif -->
+      <div class="menu-toolbar">
+        <div class="search-pill">
+          <svg class="search-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="menu-search"
+            class="search-pill__input"
+            placeholder="Rechercher un plat..."
+            aria-label="Rechercher un plat"
+          >
         </div>
 
-        <nav class="tab-nav" aria-label="Navigation client">
-          <button type="button" class="tab-btn is-active" data-client-tab="menu" aria-current="page">
-            Menu
-          </button>
-          <button type="button" class="tab-btn" data-client-tab="cart">
-            Panier <span id="cart-badge" class="badge-count">0</span>
-          </button>
-          <button type="button" class="tab-btn" data-client-tab="orders">
-            Mes commandes <span id="orders-badge" class="badge-count">0</span>
-          </button>
-        </nav>
+        <div class="toolbar-filters-wrap">
+          <div class="filter-pills" role="group" aria-label="Filtrer les plats par disponibilité">
+            <button type="button" class="filter-pill is-active" data-status-filter="all">Tous</button>
+            <button type="button" class="filter-pill" data-status-filter="available">Disponibles</button>
+            <button type="button" class="filter-pill" data-status-filter="low">Stock faible</button>
+            <button type="button" class="filter-pill" data-status-filter="soldout">Épuisés</button>
+          </div>
+
+          <div class="tariff-toggle" role="group" aria-label="Tarif affiché">
+            <button type="button" class="tariff-pill is-active" data-tariff="student" aria-pressed="true">Étudiant</button>
+            <button type="button" class="tariff-pill" data-tariff="staff" aria-pressed="false">Personnel</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Onglet 1 : Menu du jour -->
-      <section id="tab-client-menu" class="tab-panel" aria-label="Menu du jour">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">Menu du jour</h2>
-            <p class="panel-desc">Stocks mis à jour en direct · allergènes affichés sur chaque plat.</p>
-          </div>
-          <div class="category-filters" role="group" aria-label="Filtrer par catégorie">
-            <button type="button" class="filter-chip is-active" data-category="all">Tous</button>
-            <button type="button" class="filter-chip" data-category="Plat chaud">Plats chauds</button>
-            <button type="button" class="filter-chip" data-category="Sandwich & Salade">Sandwichs &amp; Salades</button>
-            <button type="button" class="filter-chip" data-category="Dessert & Boisson">Desserts &amp; Boissons</button>
-          </div>
-        </div>
-
-        <div id="menu-list" class="menu-grid"></div>
-      </section>
-
-      <!-- Onglet 2 : Panier et choix du créneau -->
-      <section id="tab-client-cart" class="tab-panel" hidden aria-label="Panier et choix du créneau">
-        <div class="cart-layout">
-          <div class="card">
-            <h2 class="panel-title">Votre panier</h2>
-            <div id="cart-items-container"></div>
-          </div>
-
-          <div class="card">
-            <div class="slot-header">
-              <div>
-                <h2 class="panel-title">Créneau de retrait</h2>
-                <p class="panel-desc">Créneaux de 15 min (11h30–14h00) · 40 commandes max par créneau.</p>
-              </div>
-              <span class="slot-time-hint">Heure simulée : <strong id="cart-current-time">11:00</strong></span>
-            </div>
-
-            <div id="slots-grid" class="slots-grid" role="radiogroup" aria-label="Créneaux horaires de retrait"></div>
-
-            <div class="cart-summary">
-              <div class="cart-summary__row">
-                <span>Statut tarifaire appliqué</span>
-                <strong id="summary-tariff-label">Tarif Étudiant</strong>
-              </div>
-              <div class="cart-summary__row">
-                <span>Mode de règlement (V1)</span>
-                <strong>Paiement au comptoir</strong>
-              </div>
-              <div class="cart-summary__total">
-                <span>Total à régler</span>
-                <strong id="cart-total-price">0,00 €</strong>
-              </div>
-              <button type="button" id="confirm-order-btn" class="btn-primary btn-block">
-                Confirmer ma commande
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Écran de confirmation après validation -->
-      <section id="tab-client-confirmation" class="tab-panel" hidden aria-label="Confirmation de commande">
-        <div id="confirmation-card" class="card confirmation-card"></div>
-      </section>
-
-      <!-- Onglet 3 : Mes commandes et annulation -->
-      <section id="tab-client-orders" class="tab-panel" hidden aria-label="Mes commandes">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">Mes commandes</h2>
-            <p class="panel-desc">Annulation possible jusqu’à 30 minutes avant le début du créneau.</p>
-          </div>
-        </div>
-        <div id="client-orders-list" class="orders-list"></div>
-      </section>
-    </section>
-
-    <!-- ==================== ESPACE CAFÉTÉRIA ==================== -->
-    <section id="cafeteria-space" hidden aria-label="Espace cafétéria">
-      <div class="hero hero--compact">
-        <p class="hero__eyebrow">ESPACE CAFÉTÉRIA · CUISINE &amp; CAISSE</p>
-        <h1 class="hero__title">
-          <span class="hero__line-green">Pilotage du service,</span>
-          <span class="hero__line-orange">sans file d’attente.</span>
-        </h1>
-      </div>
-
-      <nav class="tab-nav" aria-label="Navigation cafétéria">
-        <button type="button" class="tab-btn is-active" data-cafe-tab="menu-admin" aria-current="page">
-          Publication menu &amp; stocks
-        </button>
-        <button type="button" class="tab-btn" data-cafe-tab="kitchen-orders">
-          Commandes par créneau
-        </button>
-      </nav>
-
-      <!-- Sous-écran Cafétéria 1 : Publication du menu et des quantités -->
-      <section id="tab-cafe-menu-admin" class="tab-panel" aria-label="Publication du menu et gestion des stocks">
-        <div class="cafe-admin-layout">
-          <form id="publish-dish-form" class="card form-card" novalidate>
-            <h2 class="panel-title">Publier un nouveau plat</h2>
-            <p class="panel-desc">Ajoutez un plat au menu du jour avec sa quantité du matin.</p>
-
-            <div class="form-group">
-              <label for="dish-name">Nom du plat *</label>
-              <input type="text" id="dish-name" required placeholder="Ex. Wrap Falafel &amp; Houmous">
-            </div>
-
-            <div class="form-group">
-              <label for="dish-category">Catégorie *</label>
-              <select id="dish-category" required>
-                <option value="Plat chaud">Plat chaud</option>
-                <option value="Sandwich & Salade">Sandwich &amp; Salade</option>
-                <option value="Dessert & Boisson">Dessert &amp; Boisson</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="dish-desc">Description courte</label>
-              <input type="text" id="dish-desc" placeholder="Ex. Galette blé complet, crudités fraîches">
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="dish-price-student">Prix Étudiant (€) *</label>
-                <input type="number" id="dish-price-student" step="0.10" min="0.50" required placeholder="4.50">
-              </div>
-              <div class="form-group">
-                <label for="dish-price-staff">Prix Personnel (€) *</label>
-                <input type="number" id="dish-price-staff" step="0.10" min="0.50" required placeholder="5.80">
-              </div>
-              <div class="form-group">
-                <label for="dish-stock">Quantité initiale *</label>
-                <input type="number" id="dish-stock" step="1" min="0" required value="20">
-              </div>
-            </div>
-
-            <fieldset class="form-group allergen-fieldset">
-              <legend>Allergènes présents</legend>
-              <div class="allergen-checkboxes">
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Gluten"> Gluten</label>
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Arachides"> Arachides</label>
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Lactose"> Lactose</label>
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Soja"> Soja</label>
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Sésame"> Sésame</label>
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Œufs"> Œufs</label>
-                <label class="checkbox-pill"><input type="checkbox" name="allergen" value="Fruits à coque"> Fruits à coque</label>
-              </div>
-            </fieldset>
-
-            <button type="submit" class="btn-primary btn-block">
-              Publier au menu du jour
+      <!-- Carrousel : Suggestions du jour (flèches rondes, points, défilement tactile) -->
+      <section class="carousel-section" aria-label="Suggestions du jour">
+        <div class="section-head">
+          <h2 class="section-title">Suggestions du jour</h2>
+          <div class="carousel-controls">
+            <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Plats précédents">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
             </button>
-          </form>
-
-          <div class="card">
-            <h2 class="panel-title">Menu publié &amp; stocks en direct</h2>
-            <p class="panel-desc">Ajustez les quantités ou passez un plat à 0 pour simuler une rupture.</p>
-            <div id="admin-menu-list" class="admin-stock-list"></div>
+            <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Plats suivants">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
           </div>
         </div>
+
+        <div id="featured-carousel" class="carousel-track" tabindex="0"></div>
+        <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Navigation du carrousel"></div>
       </section>
 
-      <!-- Sous-écran Cafétéria 2 : Commandes par créneau et validation du retrait -->
-      <section id="tab-cafe-kitchen-orders" class="tab-panel" hidden aria-label="Commandes par créneau pour la cuisine">
-        <div class="card kitchen-toolbar">
-          <div class="form-group">
-            <label for="kitchen-slot-select">Filtrer par créneau de 15 min</label>
-            <select id="kitchen-slot-select"></select>
-          </div>
-          <div class="form-group">
-            <label for="kitchen-status-filter">Statut</label>
-            <select id="kitchen-status-filter">
-              <option value="all">Tous les statuts</option>
-              <option value="Confirmée">À préparer / À retirer</option>
-              <option value="Retirée">Retirées</option>
-              <option value="Annulée">Annulées</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="kitchen-search">N° de commande</label>
-            <input type="search" id="kitchen-search" placeholder="Ex. UE-101">
-          </div>
+      <!-- Grille principale : Plats du jour (4 colonnes sur ordinateur, 1 sur mobile) -->
+      <section aria-label="Plats du jour">
+        <div class="section-head">
+          <h2 class="section-title">Plats du jour</h2>
+          <span id="dishes-count" class="section-count">4 plats</span>
         </div>
 
-        <div id="kitchen-summary" class="card kitchen-summary"></div>
-        <div id="kitchen-orders-list" class="orders-list"></div>
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+
+      <!-- Bas de page : 3 blocs d'information avec trait orange à gauche -->
+      <section class="info-strip" aria-label="Informations pratiques du service">
+        <div class="info-tile">
+          <span class="info-tile__label">SERVICE</span>
+          <strong class="info-tile__value">11 h 30 à 14 h</strong>
+        </div>
+        <div class="info-tile">
+          <span class="info-tile__label">CAPACITÉ</span>
+          <strong class="info-tile__value">40 commandes par créneau</strong>
+        </div>
+        <div class="info-tile">
+          <span class="info-tile__label">ANNULATION</span>
+          <strong class="info-tile__value">30 min avant le retrait</strong>
+        </div>
       </section>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <span>UniEats · TP Scrum INF1327 — Prototype local sans serveur (persistance navigateur).</span>
-      <span>Hypothèses V1 à valider avec M. Kossi : paiement au comptoir · badge « Épuisé » affiché à 0.</span>
-    </div>
-  </footer>
-
   <script src="app.js"></script>
 </body>
 </html>
-
